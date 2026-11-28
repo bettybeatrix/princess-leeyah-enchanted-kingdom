@@ -7,16 +7,45 @@ function Art({tile=3,className=""}:{tile?:number;className?:string}){const p=["0
 export default function Home(){
 const [scene,S]=useState<Scene>("welcome"),[name,N]=useState(""),[role,R]=useState<Role>("Ninang"),[modal,M]=useState(false),[err,E]=useState(""),[accepted,A]=useState<"yes"|"no"|null>(null),[attending,T]=useState<"yes"|"no"|null>(null),[sound,Q]=useState(true),[music,U]=useState(false),[speaking,P]=useState(false);
 const ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),guest=name.trim().replace(/\s+/g," ")||"lovely friend";
-function startMusic(){if(ctx.current)return;const AC=window.AudioContext||(window as any).webkitAudioContext;if(!AC)return;const c:AudioContext=new AC();ctx.current=c;const g=c.createGain();g.gain.value=sound?.035:0;g.connect(c.destination);master.current=g;const ns=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];let ix=0;const note=(f:number,t:number,d:number,v:number)=>{const o=c.createOscillator(),a=c.createGain();o.type="sine";o.frequency.value=f;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.08);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(g);o.start(t);o.stop(t+d+.02)};const phrase=()=>{if(!ctx.current)return;const now=c.currentTime;for(let i=0;i<4;i++){const f=ns[ix++%ns.length];note(f,now+i*.62,.9,.075);if(i===0||i===2)note(f/2,now+i*.62,1.2,.03)}};phrase();timer.current=window.setInterval(phrase,2480);U(true)}
+async function startMusic(){
+ if(ctx.current){if(ctx.current.state==="suspended")await ctx.current.resume();return}
+ const AC=window.AudioContext||(window as any).webkitAudioContext;if(!AC)return;
+ const c:AudioContext=new AC();ctx.current=c;await c.resume();
+ const masterGain=c.createGain();masterGain.gain.value=sound?.11:0;masterGain.connect(c.destination);master.current=masterGain;
+ const compressor=c.createDynamicsCompressor();compressor.threshold.value=-22;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.02;compressor.release.value=.3;masterGain.disconnect();masterGain.connect(compressor);compressor.connect(c.destination);
+ const melody=[659.25,783.99,987.77,783.99,698.46,880,1046.5,880,587.33,698.46,880,1046.5,987.77,880,783.99,698.46];
+ let step=0;
+ const bell=(freq:number,at:number,duration:number,volume:number)=>{
+  const osc=c.createOscillator(),tone=c.createGain(),filter=c.createBiquadFilter();
+  osc.type="sine";osc.frequency.setValueAtTime(freq,at);
+  filter.type="lowpass";filter.frequency.setValueAtTime(3200,at);
+  tone.gain.setValueAtTime(.0001,at);tone.gain.exponentialRampToValueAtTime(volume,at+.025);tone.gain.exponentialRampToValueAtTime(.0001,at+duration);
+  osc.connect(filter);filter.connect(tone);tone.connect(masterGain);osc.start(at);osc.stop(at+duration+.04);
+  const harmonic=c.createOscillator(),hg=c.createGain();harmonic.type="sine";harmonic.frequency.value=freq*2.01;hg.gain.setValueAtTime(.0001,at);hg.gain.exponentialRampToValueAtTime(volume*.18,at+.02);hg.gain.exponentialRampToValueAtTime(.0001,at+duration*.55);harmonic.connect(hg);hg.connect(masterGain);harmonic.start(at);harmonic.stop(at+duration*.6);
+ };
+ const pad=(freq:number,at:number,duration:number)=>{
+  const osc=c.createOscillator(),amp=c.createGain(),filter=c.createBiquadFilter();osc.type="triangle";osc.frequency.value=freq;filter.type="lowpass";filter.frequency.value=700;amp.gain.setValueAtTime(.0001,at);amp.gain.linearRampToValueAtTime(.012,at+.45);amp.gain.setTargetAtTime(.0001,at+duration-.5,.22);osc.connect(filter);filter.connect(amp);amp.connect(masterGain);osc.start(at);osc.stop(at+duration);
+ };
+ const phrase=()=>{
+  if(!ctx.current||ctx.current.state!=="running")return;
+  const now=c.currentTime+.08;
+  const chord=[[261.63,329.63,392],[220,261.63,329.63],[196,246.94,293.66],[220,261.63,329.63]][Math.floor(step/4)%4];
+  chord.forEach(n=>pad(n,now,2.65));
+  for(let i=0;i<4;i++)bell(melody[(step+i)%melody.length],now+i*.64,1.55,.075);
+  bell(melody[(step+2)%melody.length]*2,now+1.28,1.1,.018);
+  step=(step+4)%melody.length;
+ };
+ phrase();timer.current=window.setInterval(phrase,2600);U(true);
+}
 function speak(t:string){if(!sound||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.pitch=1.7;u.rate=.88;const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>/child|kid|girl|female|jenny|aria|samantha|zira/i.test(x.name)&&x.lang.startsWith("en"))||vs.find(x=>x.lang.startsWith("en"));if(v)u.voice=v;u.onstart=()=>P(true);u.onend=()=>P(false);u.onerror=()=>P(false);window.speechSynthesis.speak(u)}
 function go(s:Scene,voice=true){window.speechSynthesis?.cancel();P(false);S(s);M(false);if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
 useEffect(()=>()=>{window.speechSynthesis?.cancel();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
 function enter(){if(guest.length<2){E("Please enter your name first.");return}E("");startMusic();go("story")}
 function answer(v:"yes"|"no"){A(v);try{localStorage.setItem("leeyah-invite-"+guest.toLowerCase(),JSON.stringify({name:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}
 function rsvp(v:"yes"|"no"){T(v);try{localStorage.setItem("leeyah-rsvp-"+guest.toLowerCase(),JSON.stringify({name:guest,attendance:v}))}catch{}go("ending")}
-return <main className="fairytale">
+return <main className="fairytale" onPointerDown={()=>{if(!ctx.current)void startMusic();else if(ctx.current.state==="suspended")void ctx.current.resume()}}>
 <div className="butterflies" aria-hidden="true">{Array.from({length:22},(_,i)=><span key={i} style={{left:(i*37%97)+"%",top:(i*53%91)+"%",animationDelay:(i*-1.7)+"s"}}>🦋</span>)}</div><div className="sparkles" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{left:(i*29%98)+"%",top:(i*41%94)+"%",animationDelay:(i%7)*-.6+"s"}}>✦</i>)}</div><div className="petals" aria-hidden="true">{Array.from({length:14},(_,i)=><b key={i} style={{left:(i*31%96)+"%",animationDelay:(i*-1.9)+"s"}}>✿</b>)}</div>
-<header><b>♕ PRINCESS LEEYAH</b><button onClick={()=>Q(v=>{const n=!v;if(master.current&&ctx.current)master.current.gain.setTargetAtTime(n?.035:0,ctx.current.currentTime,.25);if(!n)window.speechSynthesis?.cancel();return n})}>{sound?"♫ Music & voice on":"♪ Music & voice off"}</button></header>
+<header><b>♕ PRINCESS LEEYAH</b><button onClick={async()=>{const next=!sound;Q(next);if(next){await startMusic();if(master.current&&ctx.current)master.current.gain.setTargetAtTime(.11,ctx.current.currentTime,.2)}else{if(master.current&&ctx.current)master.current.gain.setTargetAtTime(0,ctx.current.currentTime,.2);window.speechSynthesis?.cancel()}}}>{sound?"♫ Music & voice on":"♪ Music & voice off"}</button></header>
 {scene==="welcome"&&<section className="scene"><small>A LITTLE KINGDOM · A VERY SPECIAL INVITATION</small><h1>Once Upon a<br/><i>Little Miracle</i></h1><p className="intro">A royal invitation awaits you in a kingdom filled with love, wonder, and a little bit of magic.</p><div className="hero-stage"><div className="side-photo left"><Art tile={1}/></div><div className="castle"><div className="cloud one"/><div className="cloud two"/><div className="tower t1"/><div className="tower t2"/><div className="tower t3"/><div className="castle-body">✧</div><div className="door"/></div><div className="side-photo right"><Art tile={2}/></div></div><div className="entry"><div className="crown">♕</div><h2>Welcome, lovely friend</h2><p>Before we begin, may I know your name?</p><input value={name} onChange={e=>{N(e.target.value);E("")}} placeholder="Enter your name" maxLength={60} onKeyDown={e=>e.key==="Enter"&&enter()}/><div className="roles"><button className={role==="Ninang"?"active":""} onClick={()=>R("Ninang")}>♡ Ninang</button><button className={role==="Ninong"?"active":""} onClick={()=>R("Ninong")}>♔ Ninong</button></div>{err&&<p className="error">{err}</p>}<button className="primary" onClick={enter}>Enter the Kingdom ✧</button><small>Your name makes this invitation a little more special.</small></div></section>}
 {scene==="story"&&<section className="scene"><small>A STORY FROM MY LITTLE HEART</small><h1>Meet the little<br/><i>princess</i></h1><div className="story"><div className="photo-stack"><div className="photo-card"><Art tile={1}/></div><div className="photo-card second"><Art tile={3}/></div></div><div className="speech"><p>{lines.story(guest,role)}</p><p>Hello, <b>{guest}</b>, my lovely {role.toLowerCase()}!</p><button className="outline" onClick={()=>speak(lines.story(guest,role))}>↻ Hear my story again</button></div></div><div className="memory"><Art tile={0}/><Art tile={2}/><Art tile={4}/><Art tile={5}/></div><button className="primary" onClick={()=>go("question")}>Continue the story ✧</button></section>}
 {scene==="question"&&<section className="scene"><small>A VERY SPECIAL REQUEST</small><Art tile={3} className="hero-princess"/><p className="script">And now, {role==="Ninang"?"Tita":"Tito"} {guest},</p><h1>Will you be my<br/><i>{role}?</i></h1><p className="intro">Every little princess needs special people to guide her, pray for her, and love her as she grows.</p><div className="choices"><button className="yes" onClick={()=>answer("yes")}>YES, WITH ALL MY HEART ♡</button><button className="no" onClick={()=>M(true)}>I HAVE TO SAY NO</button></div></section>}
