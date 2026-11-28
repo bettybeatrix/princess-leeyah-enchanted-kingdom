@@ -23,3 +23,24 @@
 @keyframes leeyahFloatRight{0%,100%{transform:translateY(-2px) rotate(1.5deg)}50%{transform:translateY(-21px) rotate(-1.5deg)}}
 @media(min-width:681px){.hero-stage{min-height:340px}.side-photo{width:clamp(160px,19vw,245px);height:clamp(220px,29vw,350px)}}
 @media(max-width:680px){.hero-stage{min-height:205px;gap:4px}.side-photo{width:26vw;height:37vw;max-height:205px}.castle{width:46vw;min-width:0;height:38vw;min-height:155px}}
+
+/* Page two: Baby Leeyah's royal introduction */
+.story-scene{max-width:1160px}
+.story-photos{display:grid;grid-template-columns:minmax(170px,1fr) minmax(300px,1.18fr) minmax(170px,1fr);gap:clamp(16px,2.4vw,30px);align-items:center;margin:28px auto 12px}
+.story-photo{margin:0;position:relative;animation:storyPhotoFloat 5s ease-in-out infinite;will-change:transform}
+.story-photo-right{animation-delay:-2.2s}
+.story-photo img{display:block;width:100%;height:auto;max-height:510px;object-fit:contain;border-radius:24px;filter:drop-shadow(0 15px 24px rgba(178,116,148,.18));}
+.story-photo figcaption{font:italic 17px 'Cormorant Garamond',serif;color:#ad7a92;margin-top:9px}
+.royal-message{position:relative;padding:clamp(22px,3vw,36px) clamp(18px,2.5vw,30px);border:1px solid #edcfdd;border-radius:30px;background:linear-gradient(155deg,rgba(255,255,255,.97),rgba(255,242,248,.97));box-shadow:0 18px 48px rgba(194,137,166,.16);overflow:hidden}
+.royal-message:before,.royal-message:after{content:"✧";position:absolute;color:#d8b36f;font-size:26px;animation:storyTwinkle 2.8s ease-in-out infinite}
+.royal-message:before{top:12px;left:15px}.royal-message:after{right:16px;bottom:12px;animation-delay:-1.4s}
+.story-crown{font-size:31px;color:#c6a35f;margin-bottom:6px}
+.story-hello{font:italic 24px 'Cormorant Garamond',serif;color:#b47d97;margin:4px 0 8px}
+.royal-message h2{font:500 clamp(27px,3vw,39px)/1.02 'Cormorant Garamond',serif;color:#925e78;margin:0 0 17px}
+.story-copy{font:17px/1.55 'Cormorant Garamond',serif;color:#8f7181;margin:0 0 12px}
+.story-sparkle{color:#c7a15e;letter-spacing:.35em;margin:14px 0}
+.story-continue{display:block;margin:12px auto 0;max-width:100%}
+@keyframes storyPhotoFloat{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+@keyframes storyTwinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.18) rotate(25deg)}}
+@media(max-width:850px){.story-photos{grid-template-columns:1fr 1fr;max-width:680px}.royal-message{grid-column:1/-1;grid-row:1}.story-photo{max-width:280px;margin:0 auto}.story-photo img{max-height:390px}}
+@media(max-width:520px){.story-photos{gap:10px}.story-photo img{border-radius:16px}.story-photo figcaption{font-size:14px}.royal-message{padding:22px 17px}.story-copy{font-size:16px}}
