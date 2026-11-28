@@ -13,3 +13,13 @@
 @keyframes leeyahFloatRight{0%,100%{transform:translate3d(0,-3px,0) rotate(2deg)}50%{transform:translate3d(0,-21px,0) rotate(-2deg)}}
 @media(min-width:681px){.hero-stage{max-width:1120px}.side-photo{width:clamp(150px,18vw,220px);height:clamp(190px,25vw,285px)}}
 @media(max-width:680px){.hero-stage{min-height:180px}.side-photo{width:25vw;height:34vw;max-height:175px}.castle{width:48vw;min-width:0;height:38vw;min-height:155px}}
+
+/* Real transparent Princess Leeyah cutouts flanking the castle */
+.hero-stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2.4vw,34px);max-width:1120px;margin:28px auto 12px;min-height:320px}
+.side-photo{width:clamp(135px,18vw,225px);height:clamp(190px,27vw,330px);display:flex;align-items:flex-end;justify-content:center;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 12px 18px rgba(187,117,153,.16));animation:leeyahFloatLeft 4.8s ease-in-out infinite!important;will-change:transform;flex-shrink:0}
+.side-photo.right{animation:leeyahFloatRight 5.3s ease-in-out infinite!important;animation-delay:-1.9s!important}
+.side-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;background:transparent;mix-blend-mode:normal}
+@keyframes leeyahFloatLeft{0%,100%{transform:translateY(2px) rotate(-1.5deg)}50%{transform:translateY(-17px) rotate(1.5deg)}}
+@keyframes leeyahFloatRight{0%,100%{transform:translateY(-2px) rotate(1.5deg)}50%{transform:translateY(-21px) rotate(-1.5deg)}}
+@media(min-width:681px){.hero-stage{min-height:340px}.side-photo{width:clamp(160px,19vw,245px);height:clamp(220px,29vw,350px)}}
+@media(max-width:680px){.hero-stage{min-height:205px;gap:4px}.side-photo{width:26vw;height:37vw;max-height:205px}.castle{width:46vw;min-width:0;height:38vw;min-height:155px}}
