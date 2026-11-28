@@ -1,0 +1,1 @@
+import "./globals.css"; import type { Metadata } from "next"; export const metadata: Metadata = { title: "Princess Leeyah's Enchanted Kingdom", description: "A royal invitation to Baby Leeyah's Holy Baptism." }; export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html>; }
