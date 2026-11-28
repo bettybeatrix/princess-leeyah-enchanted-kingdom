@@ -163,3 +163,16 @@
 .question-scene .intro{font-size:19px;max-width:520px;margin-bottom:15px}
 .question-scene .choices{margin:15px auto}
 @media(max-width:520px){.question-princess-wrap{width:190px!important;height:170px!important;margin:6px auto 10px!important}.question-photo-card{padding:7px;border-radius:21px}.question-scene .intro{font-size:17px}}
+
+/* Fourth page: joyful princess celebration, no guest-name label */
+.yes-scene{max-width:900px;padding-top:15px}
+.yes-celebration{position:relative;width:min(76vw,510px);height:clamp(270px,39vw,430px);margin:5px auto 12px;display:grid;place-items:center;isolation:isolate}
+.yes-princess-photo{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(191,138,160,.17));animation:yesPrincessFloat 5s ease-in-out infinite}
+.yes-confetti{position:absolute;inset:-10px;z-index:3;pointer-events:none;overflow:visible}
+.yes-confetti span{position:absolute;top:-12%;font-size:clamp(13px,1.8vw,22px);color:#d9a7bc;text-shadow:0 0 8px rgba(255,225,238,.9);opacity:0;animation:confettiFall 5s linear infinite}
+.yes-confetti span:nth-child(3n){color:#d7b86f}
+.yes-confetti span:nth-child(3n + 1){color:#e9a8bd}
+.yes-confetti span:nth-child(3n + 2){color:#c9a6c8}
+@keyframes yesPrincessFloat{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes confettiFall{0%{transform:translate3d(0,-10px,0) rotate(0deg) scale(.7);opacity:0}12%{opacity:.9}85%{opacity:.8}100%{transform:translate3d(28px,440px,0) rotate(330deg) scale(1.1);opacity:0}}
+@media(max-width:520px){.yes-celebration{width:88vw;height:clamp(250px,76vw,340px)}}
