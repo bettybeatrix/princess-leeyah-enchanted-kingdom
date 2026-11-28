@@ -1,0 +1,1 @@
+export default function Admin(){return <main style={{padding:40,fontFamily:"Arial",color:"#80596c"}}><h1>Princess Leeyah · Organizer</h1><p>Secure organizer login and shared RSVP database need to be configured before collecting real guest responses.</p><a href="/">Return to invitation</a></main>}
