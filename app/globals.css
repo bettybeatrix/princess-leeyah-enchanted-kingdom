@@ -124,3 +124,16 @@
 @keyframes memoryDrift{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media(max-width:850px){.story-main-photos{min-height:350px}.story-main-photos .story-feature-photo{width:min(75%,360px)}.story-feature-photo img{height:clamp(290px,65vw,410px)}}
 @media(max-width:520px){.story-main-photos{min-height:290px}.story-main-photos .story-feature-photo{width:85%}.story-feature-photo img{height:clamp(270px,82vw,360px)}.memory-real-photos{gap:5px}.memory-real-photos img{height:23vw;border-width:2px;border-radius:9px}}
+
+/* Two asymmetric main princess portraits - layered, not matching cards */
+.story-main-photos{min-height:clamp(350px,42vw,500px);display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;gap:0}
+.story-main-photos .story-feature-photo{position:absolute;margin:0;display:flex;flex-direction:column;align-items:center;animation:none}
+.story-main-photos .feature-photo-main{width:68%;left:0;top:4%;z-index:2;transform:rotate(-4deg);animation:mainPhotoFloat 5.2s ease-in-out infinite}
+.story-main-photos .feature-photo-second{width:58%;right:0;top:18%;z-index:3;transform:rotate(5deg);animation:secondPhotoFloat 5.8s ease-in-out infinite}
+.story-main-photos .story-feature-photo img{display:block;width:100%;height:clamp(300px,38vw,455px);object-fit:cover;object-position:center top;border:5px solid rgba(255,255,255,.94)!important;border-radius:46% 46% 24px 24px!important;box-shadow:0 16px 34px rgba(155,100,130,.2)!important;background:#fff5f9}
+.story-main-photos .feature-photo-second img{height:clamp(255px,32vw,385px);object-position:center 20%;border-radius:48% 48% 22px 22px!important}
+.story-main-photos .story-feature-photo figcaption{font:italic 15px 'Cormorant Garamond',serif;color:#a97991;text-align:center;margin-top:6px;white-space:nowrap}
+@keyframes mainPhotoFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(-2deg)}}
+@keyframes secondPhotoFloat{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-17px) rotate(7deg)}}
+@media(max-width:850px){.story-main-photos{min-height:390px}.story-main-photos .feature-photo-main{width:65%;left:1%;top:4%}.story-main-photos .feature-photo-second{width:58%;right:1%;top:20%}.story-main-photos .story-feature-photo img{height:clamp(280px,54vw,390px)}.story-main-photos .feature-photo-second img{height:clamp(235px,45vw,335px)}}
+@media(max-width:520px){.story-main-photos{min-height:310px}.story-main-photos .feature-photo-main{width:66%;left:0;top:2%}.story-main-photos .feature-photo-second{width:57%;right:0;top:17%}.story-main-photos .story-feature-photo img{height:clamp(240px,67vw,310px);border-width:3px!important}.story-main-photos .feature-photo-second img{height:clamp(205px,57vw,270px)}.story-main-photos .story-feature-photo figcaption{font-size:12px}}
