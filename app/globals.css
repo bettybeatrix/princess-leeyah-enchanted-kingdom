@@ -74,3 +74,32 @@
 .story-layout .story-continue{margin:14px auto 0}
 @media(max-width:850px){.story-layout{grid-template-columns:1fr;max-width:680px}.story-layout .royal-message{grid-row:1}.story-main-photos .story-photo img{height:clamp(230px,48vw,390px)}.story-gallery .memory .art{height:clamp(82px,17vw,120px)}}
 @media(max-width:520px){.story-layout{gap:22px;margin-top:18px}.story-main-photos{gap:9px}.story-main-photos .story-photo img{height:clamp(190px,60vw,290px);border-radius:14px}.story-main-photos .story-photo figcaption{font-size:13px}.story-gallery .memory{gap:6px;margin-top:17px}.story-gallery .memory .art{height:23vw;border-width:3px;border-radius:8px}.story-layout .royal-message{padding:24px 17px}.story-layout .story-copy{font-size:16px}}
+
+/* Extra fairytale magic: photo sparkles, fluttering butterflies, entrance reveals, glowing crown */
+.story-main-photos{position:relative;isolation:isolate}
+.story-main-photos .story-photo{position:relative;z-index:2;animation:photoReveal .95s cubic-bezier(.2,.8,.2,1) both,storyPhotoFloat 5.2s ease-in-out 1s infinite;will-change:transform,opacity}
+.story-main-photos .story-photo:nth-of-type(2){animation-delay:.22s,1.22s}
+.photo-sparkles{position:absolute;inset:-22px;z-index:4;pointer-events:none}
+.photo-sparkles i{position:absolute;font-style:normal;color:#d8b56f;text-shadow:0 0 10px rgba(255,220,145,.8);font-size:clamp(17px,2vw,25px);opacity:0;animation:photoTwinkle 3.1s ease-in-out infinite}
+.photo-sparkles i:nth-child(1){left:5%;top:15%}
+.photo-sparkles i:nth-child(2){left:47%;top:2%;animation-delay:-.8s}
+.photo-sparkles i:nth-child(3){right:4%;top:23%;animation-delay:-1.6s}
+.photo-sparkles i:nth-child(4){left:23%;bottom:5%;animation-delay:-.4s}
+.photo-sparkles i:nth-child(5){right:26%;bottom:0;animation-delay:-2s}
+.photo-sparkles i:nth-child(6){left:55%;top:48%;animation-delay:-1.2s}
+.story-butterflies{position:absolute;inset:-35px;z-index:5;pointer-events:none}
+.story-butterflies span{position:absolute;font-size:clamp(17px,2vw,25px);filter:drop-shadow(0 4px 7px rgba(195,129,164,.28));animation:storyButterfly 7s ease-in-out infinite}
+.story-butterflies span:nth-child(1){left:0;top:42%}
+.story-butterflies span:nth-child(2){right:1%;top:10%;animation-delay:-1.7s}
+.story-butterflies span:nth-child(3){left:48%;bottom:0;animation-delay:-3.4s;font-size:18px}
+.story-butterflies span:nth-child(4){right:12%;bottom:24%;animation-delay:-5s;font-size:16px}
+.story-layout .story-crown{display:inline-block;position:relative;animation:crownGlow 3s ease-in-out infinite;text-shadow:0 0 8px rgba(222,185,111,.35)}
+.story-layout .story-crown:after{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,rgba(244,211,145,.32),transparent 68%);z-index:-1;animation:crownHalo 3s ease-in-out infinite}
+.story-layout .royal-message{animation:noteReveal .9s .18s cubic-bezier(.2,.8,.2,1) both}
+@keyframes photoReveal{from{opacity:0;transform:translateY(34px) scale(.92) rotate(-4deg);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0)}}
+@keyframes photoTwinkle{0%,100%{opacity:0;transform:scale(.55) rotate(-20deg)}45%,60%{opacity:.95;transform:scale(1.2) rotate(25deg)}}
+@keyframes storyButterfly{0%,100%{transform:translate(0,0) rotate(-10deg)}25%{transform:translate(18px,-19px) rotate(12deg)}50%{transform:translate(-8px,-38px) rotate(-7deg)}75%{transform:translate(20px,-17px) rotate(9deg)}}
+@keyframes crownGlow{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 2px rgba(218,177,97,.25))}50%{transform:translateY(-4px) scale(1.12);filter:drop-shadow(0 0 12px rgba(218,177,97,.8))}}
+@keyframes crownHalo{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes noteReveal{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.story-main-photos .story-photo,.photo-sparkles i,.story-butterflies span,.story-layout .story-crown,.story-layout .royal-message{animation:none!important}}
