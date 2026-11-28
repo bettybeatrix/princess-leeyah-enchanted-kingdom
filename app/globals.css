@@ -176,3 +176,55 @@
 @keyframes yesPrincessFloat{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
 @keyframes confettiFall{0%{transform:translate3d(0,-10px,0) rotate(0deg) scale(.7);opacity:0}12%{opacity:.9}85%{opacity:.8}100%{transform:translate3d(28px,440px,0) rotate(330deg) scale(1.1);opacity:0}}
 @media(max-width:520px){.yes-celebration{width:88vw;height:clamp(250px,76vw,340px)}}
+
+/* Long-form royal event and location guide */
+.details-scene{max-width:1040px;padding-bottom:28px}
+.event-hero{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;max-width:760px;margin:26px auto 34px;padding:24px 30px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,242,248,.9));border:1px solid #edcfdd;border-radius:34px;box-shadow:0 15px 38px rgba(190,125,158,.13)}
+.event-date-seal{width:150px;height:150px;border:1px solid #d9b778;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fff 45%,#fff3f8 100%);color:#a8758e;box-shadow:0 0 0 7px rgba(255,255,255,.75),0 0 0 8px #ead5b5}
+.event-date-seal strong{font:600 58px/1 'Cormorant Garamond',serif;color:#bd829d}
+.event-date-seal span{font-size:10px;letter-spacing:.2em}
+.event-facts{display:grid;gap:13px;text-align:left}
+.event-facts p{margin:0;display:grid;gap:3px;border-bottom:1px solid #f0dfe7;padding-bottom:9px}
+.event-facts p:last-child{border:0;padding:0}
+.event-facts span,.journey-label span{font-size:10px;letter-spacing:.18em;color:#b4869c}
+.event-facts b{font:500 21px 'Cormorant Garamond',serif;color:#825d70}
+.journey-scene{margin:30px auto 38px;max-width:850px;padding:20px 18px 12px}
+.journey-label{display:grid;gap:4px;margin-bottom:12px}
+.journey-label b{font:italic 25px 'Cormorant Garamond',serif;color:#a66e88}
+.journey-road{height:126px;position:relative;overflow:hidden}
+.road-line{position:absolute;left:4%;right:4%;top:47px;height:55px;border-radius:60% 45% 55% 45%;border:17px solid #e7cbd8;border-top-color:transparent;border-bottom-color:#e7cbd8;transform:rotate(-3deg)}
+.road-line:after{content:"";position:absolute;left:0;right:0;top:18px;border-top:3px dashed #fff;transform:rotate(1deg)}
+.road-pin{position:absolute;top:3px;font-size:30px;z-index:2}
+.church-pin{left:2%}.resort-pin{right:2%;top:0}
+.road-car{position:absolute;left:10%;top:53px;font-size:36px;z-index:3;animation:carJourney 8s ease-in-out infinite}
+.road-sparkle{position:absolute;left:42%;top:10px;color:#d4ad6a;animation:roadTwinkle 2s infinite}
+.road-sparkle.two{left:68%;top:20px;animation-delay:-1s}
+.journey-captions{display:flex;justify-content:space-between;gap:14px;color:#9a7084;font:italic 16px 'Cormorant Garamond',serif}
+@keyframes carJourney{0%{left:10%;transform:translateY(0) scaleX(1)}45%{left:52%;transform:translateY(-13px) scaleX(1)}50%{left:55%;transform:translateY(-13px) scaleX(-1)}55%{left:58%;transform:translateY(-13px) scaleX(1)}100%{left:84%;transform:translateY(0) scaleX(1)}}
+@keyframes roadTwinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+.dress-section{max-width:760px;margin:30px auto 42px;padding:27px 22px;background:rgba(255,255,255,.66);border-radius:30px}
+.dress-section h2,.location-guide h2{font:500 34px 'Cormorant Garamond',serif;color:#a66e88;margin:7px 0}
+.dress-section p,.location-guide>p{color:#927789}
+.pastel-swatches{display:flex;justify-content:center;gap:clamp(12px,2.4vw,25px);margin:22px 0 8px;flex-wrap:wrap}
+.pastel-swatches span{width:clamp(38px,5vw,58px);height:clamp(38px,5vw,58px);border-radius:50%;border:3px solid white;box-shadow:0 4px 13px rgba(150,110,130,.16);animation:swatchFloat 4s ease-in-out infinite}
+.pastel-swatches span:nth-child(even){animation-delay:-1.7s}
+.swatch-labels{display:flex;justify-content:center;gap:clamp(8px,1.7vw,20px);flex-wrap:wrap;font-size:11px;color:#987c8c}
+.swim-note{display:flex;align-items:center;justify-content:center;gap:16px;max-width:550px;margin:25px auto 0;padding:17px 20px;background:#f2f8f6;border:1px solid #d8eae1;border-radius:22px;text-align:left;color:#688477}
+.swim-note>span{font-size:30px}.swim-note b{color:#688477}.swim-note p{margin:4px 0 0;font-size:14px}
+@keyframes swatchFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.location-guide{margin:34px auto;max-width:900px}
+.location-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.location-card{overflow:hidden;background:rgba(255,255,255,.88);border:1px solid #efdce5;border-radius:24px;box-shadow:0 10px 25px rgba(190,125,158,.1);text-align:left}
+.location-art{height:135px;display:grid;place-items:center;position:relative;font-size:54px;color:#b7829b}
+.church-art{background:linear-gradient(135deg,#f8eaf0,#fff8fa)}.resort-art{background:linear-gradient(135deg,#e8f5f0,#fdf8ec)}
+.location-art span{position:absolute;right:20%;top:20%;font-size:22px;color:#d8b36f;animation:roadTwinkle 2.4s infinite}
+.location-info{padding:17px 18px 20px}
+.location-info small{font-size:10px;letter-spacing:.13em;color:#b4869c}
+.location-info h3{font:500 23px 'Cormorant Garamond',serif;color:#855f73;margin:6px 0 10px}
+.location-info a{color:#a56f89;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.map-embed{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.map-embed iframe{width:100%;height:220px;border:1px solid #ead5df;border-radius:20px}
+.details-rsvp{margin:38px auto 0;padding:25px 18px;border-top:1px solid #eedbe4}
+.details-rsvp p{font:italic 22px 'Cormorant Garamond',serif;color:#a66e88}
+.details-rsvp .primary{min-width:220px}
+@media(max-width:650px){.event-hero{grid-template-columns:1fr;padding:22px 18px;justify-items:center;gap:22px}.event-facts{width:100%}.event-facts b{font-size:19px}.location-cards,.map-embed{grid-template-columns:1fr}.map-embed iframe{height:190px}.journey-captions{font-size:13px}.journey-road{height:112px}.road-line{top:43px}.road-car{top:48px}.dress-section{padding:22px 12px}.swatch-labels{font-size:10px;gap:8px}.details-scene{padding-left:12px;padding-right:12px}}
