@@ -40,6 +40,36 @@ async function startMusic(){
 function speak(t:string){if(!sound||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.pitch=1.7;u.rate=.88;const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>/child|kid|girl|female|jenny|aria|samantha|zira/i.test(x.name)&&x.lang.startsWith("en"))||vs.find(x=>x.lang.startsWith("en"));if(v)u.voice=v;u.onstart=()=>P(true);u.onend=()=>P(false);u.onerror=()=>P(false);window.speechSynthesis.speak(u)}
 function go(s:Scene,voice=true){window.speechSynthesis?.cancel();P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
 useEffect(()=>()=>{window.speechSynthesis?.cancel();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
+useEffect(()=>{
+ if(scene!=="details")return;
+ let frame=0,started=0,last=0,stopped=false;
+ const stop=()=>{stopped=true;if(frame)cancelAnimationFrame(frame)};
+ const manualKeys=["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," ","Spacebar"];
+ const onKey=(e:KeyboardEvent)=>{if(manualKeys.includes(e.key))stop()};
+ const onUserScroll=()=>stop();
+ window.addEventListener("wheel",onUserScroll,{passive:true});
+ window.addEventListener("touchstart",onUserScroll,{passive:true});
+ window.addEventListener("pointerdown",onUserScroll,{passive:true});
+ window.addEventListener("keydown",onKey);
+ const prefersReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(prefersReduced)return ()=>{stop();window.removeEventListener("wheel",onUserScroll);window.removeEventListener("touchstart",onUserScroll);window.removeEventListener("pointerdown",onUserScroll);window.removeEventListener("keydown",onKey)};
+ const tick=(now:number)=>{
+  if(stopped)return;
+  if(!started)started=now;
+  if(now-started<1800){frame=requestAnimationFrame(tick);return}
+  if(last){
+   const elapsed=Math.min(now-last,40);
+   const max= document.documentElement.scrollHeight-window.innerHeight;
+   if(window.scrollY>=max-2){stop();return}
+   window.scrollBy(0,elapsed*.012);
+  }
+  last=now;
+  frame=requestAnimationFrame(tick);
+ };
+ frame=requestAnimationFrame(tick);
+ return ()=>{stop();window.removeEventListener("wheel",onUserScroll);window.removeEventListener("touchstart",onUserScroll);window.removeEventListener("pointerdown",onUserScroll);window.removeEventListener("keydown",onKey)};
+},[scene]);
+
 function enter(){if(guest.length<2){E("Please enter your name first.");return}E("");startMusic();go("story")}
 function answer(v:"yes"|"no"){A(v);try{localStorage.setItem("leeyah-invite-"+guest.toLowerCase(),JSON.stringify({name:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}
 function rsvp(v:"yes"|"no"){T(v);try{localStorage.setItem("leeyah-rsvp-"+guest.toLowerCase(),JSON.stringify({name:guest,attendance:v}))}catch{}go("ending")}
