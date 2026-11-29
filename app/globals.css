@@ -391,3 +391,12 @@
 .guest-type-note{display:block;margin:8px auto 0;color:#a58b99;font-size:11px;max-width:270px;line-height:1.45}
 .roles{flex-wrap:wrap;justify-content:center}
 .roles button{min-width:88px}
+
+/* Animated hand cursor prompt for guests who may need a visual cue */
+.click-hand{position:absolute;z-index:8;right:-17px;top:-29px;width:48px;height:54px;display:block;pointer-events:none;animation:hand-tap 1.35s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(126,76,105,.22))}
+.click-hand svg{width:100%;height:100%;display:block;position:relative;z-index:2}
+.click-ripple{position:absolute;width:23px;height:23px;border:3px solid #d98ab0;border-radius:50%;left:4px;top:7px;animation:click-ripple 1.35s ease-out infinite}
+@keyframes hand-tap{0%,100%{transform:translate(0,0) scale(1)}35%{transform:translate(-5px,5px) scale(.92)}55%{transform:translate(-2px,2px) scale(1)}}
+@keyframes click-ripple{0%{transform:scale(.35);opacity:.85}70%,100%{transform:scale(1.9);opacity:0}}
+button.primary,button.yes,button.no,button.outline{position:relative}
+@media(prefers-reduced-motion:reduce){.click-hand,.click-ripple{animation:none!important}}
