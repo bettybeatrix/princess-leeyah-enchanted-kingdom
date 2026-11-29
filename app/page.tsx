@@ -84,9 +84,10 @@ useEffect(()=>{
  return ()=>{stop();window.removeEventListener("wheel",onUserScroll);window.removeEventListener("touchstart",onUserScroll);window.removeEventListener("pointerdown",onUserScroll);window.removeEventListener("keydown",onKey)};
 },[scene]);
 
-function enter(){if(guest.length<2){E("Please enter your name first.");return}E("");startMusic();go("story")}
-function answer(v:"yes"|"no"){A(v);try{localStorage.setItem("leeyah-invite-"+fullName.toLowerCase(),JSON.stringify({name:fullName,displayName:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}
-function rsvp(v:"yes"|"no"){T(v);try{localStorage.setItem("leeyah-rsvp-"+fullName.toLowerCase(),JSON.stringify({name:fullName,displayName:guest,attendance:v}))}catch{}go("ending")}
+function recordGuestEvent(payload:Record<string,string>){fetch("/api/guests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).catch(()=>{})}
+function enter(){if(guest.length<2){E("Please enter your name first.");return}E("");recordGuestEvent({event:"visit",fullName,displayName:guest,role});startMusic();go("story")}
+function answer(v:"yes"|"no"){A(v);recordGuestEvent({event:"invitation",fullName,displayName:guest,role,invitation:v});try{localStorage.setItem("leeyah-invite-"+fullName.toLowerCase(),JSON.stringify({name:fullName,displayName:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}
+function rsvp(v:"yes"|"no"){T(v);recordGuestEvent({event:"rsvp",fullName,displayName:guest,role,attendance:v});try{localStorage.setItem("leeyah-rsvp-"+fullName.toLowerCase(),JSON.stringify({name:fullName,displayName:guest,attendance:v}))}catch{}go("ending")}
 return <main className="fairytale" onPointerDown={()=>{if(!ctx.current)void startMusic();else if(ctx.current.state==="suspended")void ctx.current.resume()}}>
 <div className="butterflies" aria-hidden="true">{Array.from({length:22},(_,i)=><span key={i} style={{left:(i*37%97)+"%",top:(i*53%91)+"%",animationDelay:(i*-1.7)+"s"}}>🦋</span>)}</div><div className="sparkles" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{left:(i*29%98)+"%",top:(i*41%94)+"%",animationDelay:(i%7)*-.6+"s"}}>✦</i>)}</div><div className="petals" aria-hidden="true">{Array.from({length:14},(_,i)=><b key={i} style={{left:(i*31%96)+"%",animationDelay:(i*-1.9)+"s"}}>✿</b>)}</div>
 <header><b>♕ PRINCESS LEEYAH</b><button onClick={async()=>{const next=!sound;Q(next);if(next){await startMusic();if(master.current&&ctx.current)master.current.gain.setTargetAtTime(.11,ctx.current.currentTime,.2)}else{if(master.current&&ctx.current)master.current.gain.setTargetAtTime(0,ctx.current.currentTime,.2);window.speechSynthesis?.cancel()}}}>{sound?"♫ Music & voice on":"♪ Music & voice off"}</button></header>
