@@ -1,7 +1,8 @@
 import {NextRequest,NextResponse} from "next/server";
 export const dynamic="force-dynamic";
 const base=()=>process.env.SUPABASE_URL?.replace(/\/$/,"");
-const key=()=>process.env.SUPABASE_SERVICE_ROLE_KEY;\nconst GODPARENTS:{name:string;role:"Ninang"|"Ninong"}[]=[
+const key=()=>process.env.SUPABASE_SERVICE_ROLE_KEY;
+const GODPARENTS:{name:string;role:"Ninang"|"Ninong"}[]=[
  {name:"Betty Beatriz Condes",role:"Ninang"},{name:"Joana Delos Reyes",role:"Ninang"},{name:"Reign Ricaforte",role:"Ninang"},{name:"Derrie Ann Fabon",role:"Ninang"},{name:"Rosalie Mandariaga",role:"Ninang"},{name:"Caren Manaligod",role:"Ninang"},{name:"Cristina Fabon",role:"Ninang"},{name:"Let Dalagan",role:"Ninang"},{name:"Catherine Maglangit",role:"Ninang"},
  {name:"Gerald Lao",role:"Ninong"},{name:"Sherwin Ryan Caluag",role:"Ninong"},{name:"Manuel Longayan",role:"Ninong"},{name:"Anton Benites",role:"Ninong"},{name:"Adan Dalagan",role:"Ninong"},{name:"Alex Arabe",role:"Ninong"},{name:"Jason Cortez",role:"Ninong"},{name:"Hans Manuel",role:"Ninong"},{name:"Juren De Leon",role:"Ninong"}
 ];
