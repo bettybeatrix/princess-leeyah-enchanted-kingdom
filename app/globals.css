@@ -346,3 +346,9 @@
 .godparent-group li{padding:5px 0 5px 4px;border-bottom:1px solid #f3e7ed;font:16px 'Cormorant Garamond',serif}
 .godparent-group li:last-child{border:0}
 @media(max-width:600px){.godparents-section{padding:24px 13px;margin:30px auto 24px}.godparent-columns{grid-template-columns:1fr;gap:12px}.godparent-group{padding:15px 17px}.godparent-group li{font-size:17px}}
+
+.pastel-swatches{gap:clamp(16px,3vw,30px)}
+.location-art{height:190px!important;display:block!important;overflow:hidden!important;position:relative}
+.location-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.location-cards{align-items:stretch}.location-card{height:100%}.map-embed{display:none!important}
+@media(max-width:650px){.location-art{height:175px!important}}
