@@ -305,3 +305,32 @@
  .ending-scene>.intro{margin-top:14px!important;padding:0 8px}
  .ending-scene>p:not(.intro){margin-top:16px!important;padding:0 8px}
 }
+
+/* Hooray: larger princess illustration, positioned higher with reserved space for the message */
+.yes-scene .yes-celebration{
+  width:min(48vw,330px)!important;
+  height:clamp(225px,29vw,285px)!important;
+  margin:0 auto 10px!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+}
+.yes-scene .yes-princess-photo{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+.yes-scene>.intro{
+  margin:12px auto 18px!important;
+  padding:0 12px;
+  line-height:1.55!important;
+  z-index:6!important;
+}
+@media(max-width:640px){
+  .yes-scene .yes-celebration{
+    width:min(68vw,270px)!important;
+    height:clamp(195px,55vw,235px)!important;
+    margin:-4px auto 8px!important;
+  }
+  .yes-scene>.intro{margin:12px auto 18px!important}
+}
