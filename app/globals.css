@@ -387,3 +387,7 @@
 .admin-table th{color:#a47790;font-weight:600}
 .admin-error{color:#b34b6b;font-size:13px}
 @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-head{align-items:flex-start;flex-direction:column}.admin-panel{padding:16px}}
+
+.guest-type-note{display:block;margin:8px auto 0;color:#a58b99;font-size:11px;max-width:270px;line-height:1.45}
+.roles{flex-wrap:wrap;justify-content:center}
+.roles button{min-width:88px}
