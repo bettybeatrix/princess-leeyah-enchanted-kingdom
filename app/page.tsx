@@ -49,8 +49,8 @@ function playSceneAudio(targetScene:Scene){
  audio.play().catch(()=>{P(false);voiceAudio.current=null});
 }
 function playWelcomeOnEntry(){if(scene==="welcome"&&!voiceAudio.current)playSceneAudio("welcome")}
-function speak(_t:string){playSceneAudio(scene)}
-function go(s:Scene,voice=true){window.speechSynthesis?.cancel();voiceAudio.current?.pause();voiceAudio.current=null;P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
+function speak(_t:string,targetScene:Scene=scene){playSceneAudio(targetScene)}
+function go(s:Scene,voice=true){window.speechSynthesis?.cancel();voiceAudio.current?.pause();voiceAudio.current=null;P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>playSceneAudio(s),300)}
 useEffect(()=>{if(scene==="welcome"){const id=window.setTimeout(()=>playWelcomeOnEntry(),250);return()=>window.clearTimeout(id)}},[scene]);
 useEffect(()=>()=>{window.speechSynthesis?.cancel();voiceAudio.current?.pause();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
 useEffect(()=>{
