@@ -334,3 +334,15 @@
   }
   .yes-scene>.intro{margin:12px auto 18px!important}
 }
+
+/* Royal godparents roll-call */
+.godparents-section{max-width:800px;margin:38px auto 30px;padding:30px clamp(16px,3vw,30px);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,241,248,.88));border:1px solid #efd8e3;border-radius:32px;box-shadow:0 12px 30px rgba(190,125,158,.1)}
+.godparents-section h2{font:500 clamp(28px,4vw,38px) 'Cormorant Garamond',serif;color:#a66e88;margin:7px 0}
+.godparents-section>p{font:italic 17px 'Cormorant Garamond',serif;color:#987b8b;margin:0 auto 22px}
+.godparent-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.godparent-group{padding:18px 20px;background:rgba(255,255,255,.72);border-radius:22px;border:1px solid rgba(237,211,224,.8)}
+.godparent-group h3{font:600 23px 'Cormorant Garamond',serif;color:#ad7892;margin:0 0 12px}
+.godparent-group ol{margin:0;padding-left:24px;color:#806477}
+.godparent-group li{padding:5px 0 5px 4px;border-bottom:1px solid #f3e7ed;font:16px 'Cormorant Garamond',serif}
+.godparent-group li:last-child{border:0}
+@media(max-width:600px){.godparents-section{padding:24px 13px;margin:30px auto 24px}.godparent-columns{grid-template-columns:1fr;gap:12px}.godparent-group{padding:15px 17px}.godparent-group li{font-size:17px}}
