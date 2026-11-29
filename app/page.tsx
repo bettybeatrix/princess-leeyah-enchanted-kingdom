@@ -6,7 +6,7 @@ const lines:Record<Scene,(n:string,r:Role)=>string>={welcome:n=>`Hello, ${n}! We
 function Art({tile=3,className=""}:{tile?:number;className?:string}){const p=["0% 0%","50% 0%","100% 0%","0% 100%","50% 100%","100% 100%"];return <div className={"art "+className} style={{backgroundImage:"url("+sprite+")",backgroundPosition:p[tile]}}/>}
 export default function Home(){
 const [scene,S]=useState<Scene>("welcome"),[name,N]=useState(""),[role,R]=useState<Role>("Ninang"),[modal,M]=useState(false),[err,E]=useState(""),[accepted,A]=useState<"yes"|"no"|null>(null),[attending,T]=useState<"yes"|"no"|null>(null),[sound,Q]=useState(true),[music,U]=useState(false),[speaking,P]=useState(false);
-const ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),guest=name.trim().replace(/\s+/g," ")||"lovely friend";
+const ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),fullName=name.trim().replace(/\s+/g," "),guest=fullName.split(" ")[0]||"lovely friend";
 async function startMusic(){
  if(ctx.current){if(ctx.current.state==="suspended")await ctx.current.resume();return}
  const AC=window.AudioContext||(window as any).webkitAudioContext;if(!AC)return;
@@ -71,8 +71,8 @@ useEffect(()=>{
 },[scene]);
 
 function enter(){if(guest.length<2){E("Please enter your name first.");return}E("");startMusic();go("story")}
-function answer(v:"yes"|"no"){A(v);try{localStorage.setItem("leeyah-invite-"+guest.toLowerCase(),JSON.stringify({name:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}
-function rsvp(v:"yes"|"no"){T(v);try{localStorage.setItem("leeyah-rsvp-"+guest.toLowerCase(),JSON.stringify({name:guest,attendance:v}))}catch{}go("ending")}
+function answer(v:"yes"|"no"){A(v);try{localStorage.setItem("leeyah-invite-"+fullName.toLowerCase(),JSON.stringify({name:fullName,displayName:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}
+function rsvp(v:"yes"|"no"){T(v);try{localStorage.setItem("leeyah-rsvp-"+fullName.toLowerCase(),JSON.stringify({name:fullName,displayName:guest,attendance:v}))}catch{}go("ending")}
 return <main className="fairytale" onPointerDown={()=>{if(!ctx.current)void startMusic();else if(ctx.current.state==="suspended")void ctx.current.resume()}}>
 <div className="butterflies" aria-hidden="true">{Array.from({length:22},(_,i)=><span key={i} style={{left:(i*37%97)+"%",top:(i*53%91)+"%",animationDelay:(i*-1.7)+"s"}}>🦋</span>)}</div><div className="sparkles" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{left:(i*29%98)+"%",top:(i*41%94)+"%",animationDelay:(i%7)*-.6+"s"}}>✦</i>)}</div><div className="petals" aria-hidden="true">{Array.from({length:14},(_,i)=><b key={i} style={{left:(i*31%96)+"%",animationDelay:(i*-1.9)+"s"}}>✿</b>)}</div>
 <header><b>♕ PRINCESS LEEYAH</b><button onClick={async()=>{const next=!sound;Q(next);if(next){await startMusic();if(master.current&&ctx.current)master.current.gain.setTargetAtTime(.11,ctx.current.currentTime,.2)}else{if(master.current&&ctx.current)master.current.gain.setTargetAtTime(0,ctx.current.currentTime,.2);window.speechSynthesis?.cancel()}}}>{sound?"♫ Music & voice on":"♪ Music & voice off"}</button></header>
