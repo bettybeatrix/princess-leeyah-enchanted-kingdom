@@ -259,3 +259,15 @@
  .yes-scene>.intro{font-size:16px!important;line-height:1.5!important;margin:8px auto 18px!important}
 }
 @media(prefers-reduced-motion:reduce){.yes-scene .yes-princess-photo,.yes-scene .yes-confetti span{animation:none!important}}
+
+/* Gentle cartoon keepsake cards for the RSVP decline scene */
+.no-scene{max-width:780px}
+.no-cartoon-gallery{display:flex;align-items:center;justify-content:center;gap:clamp(9px,2vw,20px);margin:24px auto 25px;min-height:clamp(125px,20vw,190px)}
+.no-cartoon-card{width:clamp(78px,12vw,125px);height:clamp(96px,14vw,145px);padding:7px;background:linear-gradient(145deg,#fff,#fff0f6);border:1px solid rgba(231,190,209,.85);border-radius:18px 18px 14px 14px;box-shadow:0 10px 24px rgba(185,127,157,.15);animation:noCardFloat 4.8s ease-in-out infinite;transform-origin:center}
+.no-cartoon-card .art{width:100%;height:100%;border-radius:12px;background-size:300% 200%;border:2px solid rgba(255,255,255,.9)}
+.no-cartoon-card.card-a{transform:rotate(-8deg) translateY(9px);animation-delay:-.3s}
+.no-cartoon-card.card-b{transform:rotate(4deg) translateY(-8px);animation-delay:-1.5s}
+.no-cartoon-card.card-c{transform:rotate(-3deg) translateY(7px);animation-delay:-2.7s}
+.no-cartoon-card.card-d{transform:rotate(7deg) translateY(-5px);animation-delay:-3.8s}
+@keyframes noCardFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:520px){.no-cartoon-gallery{gap:6px;margin:20px auto;min-height:116px}.no-cartoon-card{width:21vw;height:26vw;max-height:120px;padding:5px;border-radius:13px}.no-cartoon-card .art{border-radius:8px}}
