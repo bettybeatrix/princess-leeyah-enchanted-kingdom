@@ -242,3 +242,20 @@
  .question-princess-wrap{width:190px!important;height:165px!important}
  .yes-celebration{width:min(70vw,250px)!important;height:190px!important}
 }
+
+/* Hooray scene: keep the princess portrait below the heading and clear of all copy */
+.yes-scene{display:flex;flex-direction:column;align-items:center}
+.yes-scene h1{position:relative;z-index:5;order:1;margin:8px auto 12px!important}
+.yes-scene .yes-celebration{order:2;position:relative!important;flex:0 0 auto!important;width:min(38vw,245px)!important;height:clamp(145px,18vw,185px)!important;min-height:0!important;margin:22px auto 14px!important;overflow:visible!important;isolation:isolate}
+.yes-scene .yes-princess-photo{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;z-index:2!important}
+.yes-scene .yes-confetti{position:absolute!important;inset:-16px!important;z-index:3!important;pointer-events:none!important}
+.yes-scene>.intro{order:3;position:relative;z-index:5;margin:8px auto 18px!important;max-width:600px}
+.yes-scene>button{order:4;position:relative;z-index:5}
+@media(max-width:640px){
+ .yes-scene{padding:12px 16px 30px!important;overflow:visible!important}
+ .yes-scene h1{font-size:clamp(30px,8vw,42px)!important;line-height:1.08!important;margin:8px auto 12px!important}
+ .yes-scene .yes-celebration{width:min(58vw,205px)!important;height:clamp(125px,39vw,165px)!important;margin:20px auto 14px!important}
+ .yes-scene .yes-princess-photo{width:100%!important;height:100%!important;object-fit:contain!important}
+ .yes-scene>.intro{font-size:16px!important;line-height:1.5!important;margin:8px auto 18px!important}
+}
+@media(prefers-reduced-motion:reduce){.yes-scene .yes-princess-photo,.yes-scene .yes-confetti span{animation:none!important}}
