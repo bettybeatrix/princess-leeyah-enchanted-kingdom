@@ -38,7 +38,7 @@ async function startMusic(){
  phrase();timer.current=window.setInterval(phrase,2600);U(true);
 }
 function speak(t:string){if(!sound||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.pitch=1.7;u.rate=.88;const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>/child|kid|girl|female|jenny|aria|samantha|zira/i.test(x.name)&&x.lang.startsWith("en"))||vs.find(x=>x.lang.startsWith("en"));if(v)u.voice=v;u.onstart=()=>P(true);u.onend=()=>P(false);u.onerror=()=>P(false);window.speechSynthesis.speak(u)}
-function go(s:Scene,voice=true){window.speechSynthesis?.cancel();P(false);S(s);M(false);if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
+function go(s:Scene,voice=true){window.speechSynthesis?.cancel();P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
 useEffect(()=>()=>{window.speechSynthesis?.cancel();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
 function enter(){if(guest.length<2){E("Please enter your name first.");return}E("");startMusic();go("story")}
 function answer(v:"yes"|"no"){A(v);try{localStorage.setItem("leeyah-invite-"+guest.toLowerCase(),JSON.stringify({name:guest,role,answer:v}))}catch{}go(v==="yes"?"yes":"no")}

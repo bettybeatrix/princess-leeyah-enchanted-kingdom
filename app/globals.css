@@ -228,3 +228,17 @@
 .details-rsvp p{font:italic 22px 'Cormorant Garamond',serif;color:#a66e88}
 .details-rsvp .primary{min-width:220px}
 @media(max-width:650px){.event-hero{grid-template-columns:1fr;padding:22px 18px;justify-items:center;gap:22px}.event-facts{width:100%}.event-facts b{font-size:19px}.location-cards,.map-embed{grid-template-columns:1fr}.map-embed iframe{height:190px}.journey-captions{font-size:13px}.journey-road{height:112px}.road-line{top:43px}.road-car{top:48px}.dress-section{padding:22px 12px}.swatch-labels{font-size:10px;gap:8px}.details-scene{padding-left:12px;padding-right:12px}}
+
+/* Final fit adjustments: Page 3 portrait fills its frame; Page 4 photo stays compact */
+.question-princess-wrap{width:min(52vw,230px)!important;height:clamp(175px,21vw,205px)!important;margin:8px auto 10px!important}
+.question-photo-card{width:100%;height:100%;padding:5px!important;border-radius:24px!important;overflow:hidden!important;background:linear-gradient(145deg,#fff,#fceaf2)!important}
+.question-princess-photo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important;border-radius:19px!important;filter:none!important}
+.question-glow{width:115%;height:115%}
+.yes-celebration{width:min(48vw,310px)!important;height:clamp(185px,25vw,255px)!important;margin:3px auto 8px!important}
+.yes-princess-photo{width:100%!important;height:100%!important;object-fit:contain!important}
+.yes-scene h1{margin:10px 0 12px!important}
+.yes-scene .intro{max-width:560px;margin:8px auto 18px!important}
+@media(max-width:520px){
+ .question-princess-wrap{width:190px!important;height:165px!important}
+ .yes-celebration{width:min(70vw,250px)!important;height:190px!important}
+}
