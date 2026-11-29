@@ -6,7 +6,7 @@ const lines:Record<Scene,(n:string,r:Role)=>string>={welcome:n=>`Hello, ${n}! We
 function Art({tile=3,className=""}:{tile?:number;className?:string}){const p=["0% 0%","50% 0%","100% 0%","0% 100%","50% 100%","100% 100%"];return <div className={"art "+className} style={{backgroundImage:"url("+sprite+")",backgroundPosition:p[tile]}}/>}
 export default function Home(){
 const [scene,S]=useState<Scene>("welcome"),[name,N]=useState(""),[role,R]=useState<Role>("Ninang"),[modal,M]=useState(false),[err,E]=useState(""),[accepted,A]=useState<"yes"|"no"|null>(null),[attending,T]=useState<"yes"|"no"|null>(null),[sound,Q]=useState(true),[music,U]=useState(false),[speaking,P]=useState(false);
-const ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),fullName=name.trim().replace(/\s+/g," "),guest=fullName.split(" ")[0]||"lovely friend";
+const voiceAudio=useRef<HTMLAudioElement|null>(null),ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),fullName=name.trim().replace(/\s+/g," "),guest=fullName.split(" ")[0]||"lovely friend";
 async function startMusic(){
  if(ctx.current){if(ctx.current.state==="suspended")await ctx.current.resume();return}
  const AC=window.AudioContext||(window as any).webkitAudioContext;if(!AC)return;
@@ -37,9 +37,9 @@ async function startMusic(){
  };
  phrase();timer.current=window.setInterval(phrase,2600);U(true);
 }
-function speak(t:string){if(!sound||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.pitch=1.7;u.rate=.88;const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>/child|kid|girl|female|jenny|aria|samantha|zira/i.test(x.name)&&x.lang.startsWith("en"))||vs.find(x=>x.lang.startsWith("en"));if(v)u.voice=v;u.onstart=()=>P(true);u.onend=()=>P(false);u.onerror=()=>P(false);window.speechSynthesis.speak(u)}
-function go(s:Scene,voice=true){window.speechSynthesis?.cancel();P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
-useEffect(()=>()=>{window.speechSynthesis?.cancel();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
+function speak(t:string){if(!sound)return;const audioByScene:Partial<Record<Scene,string>>={welcome:"/audio/01-welcome.mp3",story:"/audio/02-introduction.mp3",question:"/audio/03-special-question.mp3",yes:"/audio/04-yes-response.mp3",no:"/audio/05-no-response.mp3",details:"/audio/06-details-guide.mp3",rsvp:"/audio/07-rsvp.mp3",ending:"/audio/08-ending.mp3"};const src=audioByScene[scene];if(!src)return;const audio=new Audio(src);voiceAudio.current?.pause();voiceAudio.current=audio;audio.volume=1;audio.onplay=()=>{P(true);if(master.current)master.current.gain.setTargetAtTime(.035,ctx.current?.currentTime||0,.35)};audio.onended=()=>{P(false);if(master.current)master.current.gain.setTargetAtTime(sound?.11:0,ctx.current?.currentTime||0,.8)};audio.onerror=()=>{P(false)};audio.play().catch(()=>P(false))}
+function go(s:Scene,voice=true){window.speechSynthesis?.cancel();voiceAudio.current?.pause();voiceAudio.current=null;P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
+useEffect(()=>()=>{window.speechSynthesis?.cancel();voiceAudio.current?.pause();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
 useEffect(()=>{
  if(scene!=="details")return;
  let frame=0,started=0,last=0,stopped=false;
