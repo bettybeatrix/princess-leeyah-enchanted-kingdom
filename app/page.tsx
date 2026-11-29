@@ -37,8 +37,19 @@ async function startMusic(){
  };
  phrase();timer.current=window.setInterval(phrase,2600);U(true);
 }
-function playWelcomeOnEntry(){if(scene!=="welcome"||voiceAudio.current)return;const audio=new Audio("/audio/01-welcome.mp3");voiceAudio.current=audio;audio.volume=1;audio.onplay=()=>P(true);audio.onended=()=>P(false);audio.onerror=()=>P(false);audio.play().catch(()=>{voiceAudio.current=null;P(false)})}
-function speak(t:string){if(!sound)return;const audioByScene:Partial<Record<Scene,string>>={welcome:"/audio/01-welcome.mp3",story:"/audio/02-introduction.mp3",question:"/audio/03-special-question.mp3",yes:"/audio/04-yes-response.mp3",no:"/audio/05-no-response.mp3",details:"/audio/06-details-guide.mp3",rsvp:"/audio/07-rsvp.mp3",ending:"/audio/08-ending.mp3"};const src=audioByScene[scene];if(!src)return;const audio=new Audio(src);voiceAudio.current?.pause();voiceAudio.current=audio;audio.volume=1;audio.onplay=()=>{P(true);if(master.current)master.current.gain.setTargetAtTime(.035,ctx.current?.currentTime||0,.35)};audio.onended=()=>{P(false);if(master.current)master.current.gain.setTargetAtTime(sound?.11:0,ctx.current?.currentTime||0,.8)};audio.onerror=()=>{P(false)};audio.play().catch(()=>P(false))}
+const audioByScene:Partial<Record<Scene,string>>={welcome:"/audio/01-welcome.mp3",story:"/audio/02-introduction.mp3",question:"/audio/03-special-question.mp3",yes:"/audio/04-yes-response.mp3",no:"/audio/05-no-response.mp3",details:"/audio/06-details-guide.mp3",rsvp:"/audio/07-rsvp.mp3",ending:"/audio/08-ending.mp3"};
+function playSceneAudio(targetScene:Scene){
+ if(!sound)return;
+ const src=audioByScene[targetScene];if(!src)return;
+ voiceAudio.current?.pause();voiceAudio.current=null;P(false);
+ const audio=new Audio(src);voiceAudio.current=audio;audio.volume=1;
+ audio.onplay=()=>{P(true);if(master.current)master.current.gain.setTargetAtTime(.035,ctx.current?.currentTime||0,.35)};
+ audio.onended=()=>{P(false);if(master.current)master.current.gain.setTargetAtTime(.11,ctx.current?.currentTime||0,.8);voiceAudio.current=null};
+ audio.onerror=()=>{P(false);voiceAudio.current=null};
+ audio.play().catch(()=>{P(false);voiceAudio.current=null});
+}
+function playWelcomeOnEntry(){if(scene==="welcome"&&!voiceAudio.current)playSceneAudio("welcome")}
+function speak(_t:string){playSceneAudio(scene)}
 function go(s:Scene,voice=true){window.speechSynthesis?.cancel();voiceAudio.current?.pause();voiceAudio.current=null;P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>speak(lines[s](guest,role)),300)}
 useEffect(()=>{if(scene==="welcome"){const id=window.setTimeout(()=>playWelcomeOnEntry(),250);return()=>window.clearTimeout(id)}},[scene]);
 useEffect(()=>()=>{window.speechSynthesis?.cancel();voiceAudio.current?.pause();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
