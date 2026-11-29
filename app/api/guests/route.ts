@@ -1,17 +1,27 @@
 import {NextRequest,NextResponse} from "next/server";
 export const dynamic="force-dynamic";
 const base=()=>process.env.SUPABASE_URL?.replace(/\/$/,"");
-const key=()=>process.env.SUPABASE_SERVICE_ROLE_KEY;
+const key=()=>process.env.SUPABASE_SERVICE_ROLE_KEY;\nconst GODPARENTS:{name:string;role:"Ninang"|"Ninong"}[]=[
+ {name:"Betty Beatriz Condes",role:"Ninang"},{name:"Joana Delos Reyes",role:"Ninang"},{name:"Reign Ricaforte",role:"Ninang"},{name:"Derrie Ann Fabon",role:"Ninang"},{name:"Rosalie Mandariaga",role:"Ninang"},{name:"Caren Manaligod",role:"Ninang"},{name:"Cristina Fabon",role:"Ninang"},{name:"Let Dalagan",role:"Ninang"},{name:"Catherine Maglangit",role:"Ninang"},
+ {name:"Gerald Lao",role:"Ninong"},{name:"Sherwin Ryan Caluag",role:"Ninong"},{name:"Manuel Longayan",role:"Ninong"},{name:"Anton Benites",role:"Ninong"},{name:"Adan Dalagan",role:"Ninong"},{name:"Alex Arabe",role:"Ninong"},{name:"Jason Cortez",role:"Ninong"},{name:"Hans Manuel",role:"Ninong"},{name:"Juren De Leon",role:"Ninong"}
+];
+function normalizeName(v:string){return v.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim().replace(/\\s+/g," ")}
+function detectRole(v:string):"Ninang"|"Ninong"|"Guest"{
+ const input=normalizeName(v);if(!input)return "Guest";const tokens=input.split(" ");
+ const matches=GODPARENTS.filter(g=>{const parts=normalizeName(g.name).split(" ");if(tokens.length===1)return parts.includes(tokens[0]);return parts.some((_,i)=>tokens.every((token,j)=>parts[i+j]===token))});
+ return matches.length===1?matches[0].role:"Guest";
+}
+
 export async function POST(req:NextRequest){
  const url=base(),secret=key();if(!url||!secret)return NextResponse.json({error:"Database is not configured"},{status:503});
  const body=await req.json();const fullName=String(body.fullName||"").trim();const displayName=String(body.displayName||"").trim();const event=String(body.event||"");
  if(!fullName||!displayName||!["visit","invitation","rsvp"].includes(event))return NextResponse.json({error:"Invalid guest event"},{status:400});
- const normalized_name=fullName.toLowerCase();
+ const resolvedRole=detectRole(fullName);\n if(event==="invitation"&&resolvedRole==="Guest")return NextResponse.json({error:"This name is not on the approved godparent list."},{status:403});\n const normalized_name=fullName.toLowerCase();
  const existing=await fetch(url+"/rest/v1/guest_records?normalized_name=eq."+encodeURIComponent(normalized_name)+"&select=id",{headers:{apikey:secret,Authorization:"Bearer "+secret}});
  if(!existing.ok){const detail=await existing.json().catch(()=>({message:"Supabase returned a non-JSON error"}));return NextResponse.json({error:"Could not check guest record",detail:{code:detail.code||null,message:detail.message||detail.error||"Unknown Supabase error"},status:existing.status},{status:500});}
  const rows=await existing.json().catch(()=>[]);
  const previous=Array.isArray(rows)&&rows.length?rows[0]:null;
- const patch:any={full_name:fullName,display_name:displayName,role:body.role||null,last_seen_at:new Date().toISOString()};
+ const patch:any={full_name:fullName,display_name:displayName,role:resolvedRole,last_seen_at:new Date().toISOString()};
  if(event==="visit")patch.visit_count=1;
  if(event==="invitation")patch.invitation_response=body.invitation;
  if(event==="rsvp")patch.attendance_response=body.attendance;
