@@ -271,3 +271,11 @@
 .no-cartoon-card.card-d{transform:rotate(7deg) translateY(-5px);animation-delay:-3.8s}
 @keyframes noCardFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @media(max-width:520px){.no-cartoon-gallery{gap:6px;margin:20px auto;min-height:116px}.no-cartoon-card{width:21vw;height:26vw;max-height:120px;padding:5px;border-radius:13px}.no-cartoon-card .art{border-radius:8px}}
+
+/* Decline page: two larger photo keepsakes using existing public-folder images */
+.no-cartoon-gallery{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(22px,4vw,48px)!important;margin:25px auto 28px!important;min-height:clamp(160px,22vw,220px)!important}
+.no-cartoon-gallery .no-cartoon-card{display:block!important;position:relative!important;width:clamp(125px,17vw,175px)!important;height:clamp(150px,20vw,205px)!important;margin:0!important;padding:8px!important;background:linear-gradient(145deg,#fff,#fff0f6)!important;border:1px solid rgba(231,190,209,.9)!important;border-radius:22px 22px 17px 17px!important;box-shadow:0 12px 28px rgba(185,127,157,.17)!important;overflow:hidden!important;animation:noCardFloat 4.8s ease-in-out infinite!important}
+.no-cartoon-gallery .no-cartoon-card.card-a{transform:rotate(-6deg) translateY(7px)!important;animation-delay:-.4s!important}
+.no-cartoon-gallery .no-cartoon-card.card-b{transform:rotate(6deg) translateY(-7px)!important;animation-delay:-2s!important}
+.no-cartoon-gallery .no-cartoon-card img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border:3px solid #fff!important;border-radius:15px!important}
+@media(max-width:520px){.no-cartoon-gallery{gap:22px!important;min-height:145px!important;margin:20px auto 24px!important}.no-cartoon-gallery .no-cartoon-card{width:clamp(112px,34vw,145px)!important;height:clamp(132px,40vw,165px)!important;padding:6px!important}.no-cartoon-gallery .no-cartoon-card img{border-radius:11px!important}}
