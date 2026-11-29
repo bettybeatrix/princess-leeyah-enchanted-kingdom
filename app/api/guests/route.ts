@@ -17,7 +17,9 @@ export async function POST(req:NextRequest){
  const url=base(),secret=key();if(!url||!secret)return NextResponse.json({error:"Database is not configured"},{status:503});
  const body=await req.json();const fullName=String(body.fullName||"").trim();const displayName=String(body.displayName||"").trim();const event=String(body.event||"");
  if(!fullName||!displayName||!["visit","invitation","rsvp"].includes(event))return NextResponse.json({error:"Invalid guest event"},{status:400});
- const resolvedRole=detectRole(fullName);\n if(event==="invitation"&&resolvedRole==="Guest")return NextResponse.json({error:"This name is not on the approved godparent list."},{status:403});\n const normalized_name=fullName.toLowerCase();
+ const resolvedRole=detectRole(fullName);
+ if(event==="invitation"&&resolvedRole==="Guest")return NextResponse.json({error:"This name is not on the approved godparent list."},{status:403});
+ const normalized_name=fullName.toLowerCase();
  const existing=await fetch(url+"/rest/v1/guest_records?normalized_name=eq."+encodeURIComponent(normalized_name)+"&select=id",{headers:{apikey:secret,Authorization:"Bearer "+secret}});
  if(!existing.ok){const detail=await existing.json().catch(()=>({message:"Supabase returned a non-JSON error"}));return NextResponse.json({error:"Could not check guest record",detail:{code:detail.code||null,message:detail.message||detail.error||"Unknown Supabase error"},status:existing.status},{status:500});}
  const rows=await existing.json().catch(()=>[]);
