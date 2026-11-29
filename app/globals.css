@@ -289,3 +289,8 @@
 @keyframes endingStickerFloat{0%,100%{transform:translateY(3px) rotate(-3deg) scale(1)}50%{transform:translateY(-11px) rotate(3deg) scale(1.03)}}
 @keyframes endingSparkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
 @media(max-width:520px){.ending-sticker-wrap{width:155px;height:170px;margin-bottom:8px}}
+
+/* Fix missing sprite-sheet dependency: use the repository's local transparent princess PNG */
+.ending-sticker-wrap{width:min(52vw,250px)!important;height:clamp(210px,27vw,260px)!important;margin:12px auto 12px!important;overflow:visible!important}
+.ending-princess-sticker{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:none!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 12px 13px rgba(176,111,147,.2))!important;animation:endingStickerFloat 4.4s ease-in-out infinite!important}
+@media(max-width:520px){.ending-sticker-wrap{width:190px!important;height:200px!important}}
