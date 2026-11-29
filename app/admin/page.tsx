@@ -3,7 +3,7 @@ import {useState} from "react";
 type Guest={id:number;full_name:string;display_name:string;role:string|null;invitation_response:string|null;attendance_response:string|null;visit_count:number;first_seen_at:string;last_seen_at:string};
 export default function AdminPage(){
  const [password,setPassword]=useState("");const [rows,setRows]=useState<Guest[]>([]);const [error,setError]=useState("");const [loading,setLoading]=useState(false);const [logged,setLogged]=useState(false);
- async function load(){setLoading(true);setError("");const r=await fetch("/api/guests",{headers:{"x-admin-password":password},cache:"no-store"});const d=await r.json();if(!r.ok){setError(d.error==="Unauthorized"?"Incorrect password.":d.error||"Unable to load dashboard.");setLogged(false)}else{setRows(d);setLogged(true)}setLoading(false)}
+ async function load(){setLoading(true);setError("");const r=await fetch("/api/guests",{headers:{"x-admin-password":password},cache:"no-store"});const d=await r.json();if(!r.ok){setError(d.error==="Unauthorized"?"Incorrect password.":d.detail?.message?`${d.error}: ${d.detail.message}${d.detail.hint?` — ${d.detail.hint}`:""}`:d.error||"Unable to load dashboard.");setLogged(false)}else{setRows(d);setLogged(true)}setLoading(false)}
  const count=(f:(g:Guest)=>boolean)=>rows.filter(f).length;
  const fmt=(v:string|null)=>v?new Date(v).toLocaleString():"—";
  return <main className="admin-page"><div className="admin-shell"><header className="admin-head"><div><h1>Princess Leeyah · Organizer</h1><div className="admin-sub">Private christening guest dashboard</div></div><a href="/" className="admin-sub">← View invitation</a></header>
