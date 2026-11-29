@@ -6,7 +6,7 @@ const lines:Record<Scene,(n:string,r:Role)=>string>={welcome:n=>`Hello, ${n}! We
 function Art({tile=3,className=""}:{tile?:number;className?:string}){const p=["0% 0%","50% 0%","100% 0%","0% 100%","50% 100%","100% 100%"];return <div className={"art "+className} style={{backgroundImage:"url("+sprite+")",backgroundPosition:p[tile]}}/>}
 export default function Home(){
 const [scene,S]=useState<Scene>("welcome"),[name,N]=useState(""),[role,R]=useState<Role>("Ninang"),[modal,M]=useState(false),[err,E]=useState(""),[accepted,A]=useState<"yes"|"no"|null>(null),[attending,T]=useState<"yes"|"no"|null>(null),[sound,Q]=useState(true),[music,U]=useState(false),[speaking,P]=useState(false);
-const voiceAudio=useRef<HTMLAudioElement|null>(null),ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),fullName=name.trim().replace(/\s+/g," "),guest=fullName.split(" ")[0]||"lovely friend";
+const voiceAudio=useRef<HTMLAudioElement|null>(null),voiceDelay=useRef<number|null>(null),ctx=useRef<AudioContext|null>(null),master=useRef<GainNode|null>(null),timer=useRef<number|null>(null),fullName=name.trim().replace(/\s+/g," "),guest=fullName.split(" ")[0]||"lovely friend";
 async function startMusic(){
  if(ctx.current){if(ctx.current.state==="suspended")await ctx.current.resume();return}
  const AC=window.AudioContext||(window as any).webkitAudioContext;if(!AC)return;
@@ -39,6 +39,7 @@ async function startMusic(){
 }
 const audioByScene:Partial<Record<Scene,string>>={welcome:"/audio/01-welcome.mp3",story:"/audio/02-introduction.mp3",question:"/audio/03-special-question.mp3",yes:"/audio/04-yes-response.mp3",no:"/audio/05-no-response.mp3",details:"/audio/06-details-guide.mp3",rsvp:"/audio/07-rsvp.mp3",ending:"/audio/08-ending.mp3"};
 function playSceneAudio(targetScene:Scene){
+ if(voiceDelay.current!==null){window.clearTimeout(voiceDelay.current);voiceDelay.current=null;}
  if(!sound)return;
  const src=audioByScene[targetScene];if(!src)return;
  voiceAudio.current?.pause();voiceAudio.current=null;P(false);
@@ -50,9 +51,9 @@ function playSceneAudio(targetScene:Scene){
 }
 function playWelcomeOnEntry(){if(scene==="welcome"&&!voiceAudio.current)playSceneAudio("welcome")}
 function speak(_t:string,targetScene:Scene=scene){playSceneAudio(targetScene)}
-function go(s:Scene,voice=true){window.speechSynthesis?.cancel();voiceAudio.current?.pause();voiceAudio.current=null;P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)setTimeout(()=>playSceneAudio(s),300)}
+function go(s:Scene,voice=true){window.speechSynthesis?.cancel();if(voiceDelay.current!==null){window.clearTimeout(voiceDelay.current);voiceDelay.current=null;}voiceAudio.current?.pause();voiceAudio.current=null;P(false);S(s);M(false);window.scrollTo({top:0,left:0,behavior:"smooth"});if(voice)voiceDelay.current=window.setTimeout(()=>{voiceDelay.current=null;playSceneAudio(s)},300)}
 useEffect(()=>{if(scene==="welcome"){const id=window.setTimeout(()=>playWelcomeOnEntry(),250);return()=>window.clearTimeout(id)}},[scene]);
-useEffect(()=>()=>{window.speechSynthesis?.cancel();voiceAudio.current?.pause();if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
+useEffect(()=>()=>{window.speechSynthesis?.cancel();voiceAudio.current?.pause();if(voiceDelay.current!==null)window.clearTimeout(voiceDelay.current);if(timer.current)clearInterval(timer.current);ctx.current?.close().catch(()=>{})},[]);
 useEffect(()=>{
  if(scene!=="details")return;
  let frame=0,started=0,last=0,stopped=false;
